@@ -2,6 +2,7 @@
 
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { createClient } from "@/lib/supabase/client";
+import { applyRealtimeLogEvent, upsertWaterLog } from "./logView";
 import {
   earliestDate,
   firstUseFrom,
@@ -64,18 +65,6 @@ async function fetchSnapshot(supabase: Supabase, fromDate: string): Promise<Ctx>
   const goalChanges = goalsRes.data as GoalChange[];
   const firstLogDate = (firstRes.data?.[0]?.log_date as string | undefined) ?? null;
   return { logs, goalChanges, firstUse: firstUseFrom(logs, goalChanges, firstLogDate) };
-}
-
-function upsertLog(logs: WaterLog[], row: WaterLog): WaterLog[] {
-  const i = logs.findIndex((l) => l.id === row.id);
-  if (i >= 0) {
-    const next = logs.slice();
-    next[i] = row;
-    return next;
-  }
-  return [...logs, row].sort(
-    (a, b) => Date.parse(a.logged_at) - Date.parse(b.logged_at),
-  );
 }
 
 function upsertGoal(goals: GoalChange[], row: GoalChange): GoalChange[] {
@@ -148,14 +137,13 @@ export function useWaterData(today: string) {
         "postgres_changes",
         { event: "*", schema: "public", table: "water_logs" },
         (payload) => {
-          if (payload.eventType === "DELETE") return; // deletes are impossible by design
-          const row = payload.new as WaterLog;
+          const row = (payload.new ?? null) as WaterLog | null;
           setData((d) =>
             d
               ? {
                   ...d,
-                  logs: upsertLog(d.logs, row),
-                  firstUse: earliestDate([d.firstUse, row.log_date]),
+                  logs: applyRealtimeLogEvent(d.logs, payload.eventType, row),
+                  firstUse: row ? earliestDate([d.firstUse, row.log_date]) : d.firstUse,
                 }
               : d,
           );
@@ -203,7 +191,7 @@ export function useWaterData(today: string) {
         d
           ? {
               ...d,
-              logs: upsertLog(d.logs, log),
+              logs: upsertWaterLog(d.logs, log),
               firstUse: earliestDate([d.firstUse, log.log_date]),
             }
           : d,
@@ -224,7 +212,34 @@ export function useWaterData(today: string) {
         .select()
         .single();
       if (error) throw new Error(messageOf(error));
-      setData((d) => (d ? { ...d, logs: upsertLog(d.logs, row as WaterLog) } : d));
+      setData((d) => (d ? { ...d, logs: upsertWaterLog(d.logs, row as WaterLog) } : d));
+    },
+    [supabase],
+  );
+
+  const voidLogsByIds = useCallback(
+    async (ids: string[], date: string, reason: string) => {
+      if (ids.length === 0) return;
+      const { data: rows, error } = await supabase
+        .from("water_logs")
+        .update({
+          voided_at: new Date().toISOString(), // the database stamps the real time
+          void_reason: reason.trim() === "" ? null : reason.trim(),
+        })
+        .in("id", ids)
+        .eq("log_date", date)
+        .is("voided_at", null)
+        .select();
+      if (error) throw new Error(messageOf(error));
+      const updated = (rows ?? []) as WaterLog[];
+      setData((d) =>
+        d
+          ? {
+              ...d,
+              logs: updated.reduce((acc, row) => upsertWaterLog(acc, row), d.logs),
+            }
+          : d,
+      );
     },
     [supabase],
   );
@@ -246,7 +261,7 @@ export function useWaterData(today: string) {
         d
           ? {
               ...d,
-              logs: updated.reduce((acc, row) => upsertLog(acc, row), d.logs),
+              logs: updated.reduce((acc, row) => upsertWaterLog(acc, row), d.logs),
             }
           : d,
       );
@@ -288,6 +303,7 @@ export function useWaterData(today: string) {
     ensureLoadedFrom,
     addLog,
     voidLog,
+    voidLogsByIds,
     voidAllToday,
     setGoal,
     fetchAllLogsForExport,

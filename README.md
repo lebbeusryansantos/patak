@@ -22,12 +22,13 @@ Access is locked strictly to my own Google account at three layers: Google OAuth
 
 - **Fast water logging:** one-tap `+550 ml` button plus manual ml entry (`1–5,000 ml`), water only.
 - **2 L / 3 L daily goal toggle:** stored as insert-only `goal_changes`, so past days keep the goal I had on those dates.
-- **Permanent log (no deletes):** database triggers block `DELETE`, `TRUNCATE`, and edits. Mistakes are marked void (one entry at a time, or `Void all` for today with a confirm dialog and optional reason) and stay visible struck-through.
+- **Permanent log (no deletes):** database triggers block `DELETE`, `TRUNCATE`, and edits. Mistakes are marked void (single entry, selected bulk entries, or `Void all` for today with a confirm dialog and optional reason presets) and stay visible struck-through with their void timestamp.
+- **Today's Log controls:** live summary (active count/intake, voided count, total), status filters (`All` / `Active` / `Voided`), sorting (`Newest`, `Oldest`, `Highest`, `Lowest`, `Recently voided`), collapsible grouping (`Status`, `Hour`, or `Morning / Afternoon / Evening / Night` in `Asia/Manila`), amount filters with `250 / 500 / 550 / 1,000 ml` presets, `Clear filters`, and `Load more` pagination.
 - **Carry-over rule:** if I miss my base goal, the shortfall carries over to the **next day only**, capped at **500 ml**, measured against the base goal so it never stacks.
 - **1 L/hour safety check:** a dismissible dialog warns if logging an entry would put the last 60 minutes over 1,000 ml.
 - **Calm icy-glass vessel:** fills smoothly as I drink; at 100%, it shifts to pale blue with one-shot ripple rings, a faint cream glow, and a small `Goal met` label (respecting `prefers-reduced-motion`).
 - **Real-time sync & Manila midnight reset:** Supabase Realtime syncs phone and PC immediately, and the day resets automatically at `Asia/Manila` midnight.
-- **History filters & CSV export:** filter past days by `All`, `Met`, `Missed`, or month (loading older months on demand), and export my full log to `patak-log-YYYY-MM-DD.csv` in the browser with no email or IDs.
+- **History filters & CSV export:** filter past days by `All`, `Met`, `Missed`, or month (loading older months on demand), and export **All**, **Current Filtered**, **Active**, or **Voided** records to CSV in the browser with timestamps, status, void time, and reason — no email or IDs.
 - **Add to Home Screen:** includes a web app manifest (`standalone` display) and custom water-drop icons (including Apple touch icon), with no offline mode or service worker.
 - **Public pages:** `/about` and `/updates` load while signed out.
 

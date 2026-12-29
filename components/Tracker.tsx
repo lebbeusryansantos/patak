@@ -1,10 +1,22 @@
 "use client";
 
-import { useEffect, useMemo, useRef, useState } from "react";
+import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import ConfirmDialog from "./ConfirmDialog";
+import TodaysLog from "./TodaysLog";
 import Vessel from "./Vessel";
 import { useWaterData } from "@/lib/water/useWaterData";
-import { buildLogsCsv, csvFilename } from "@/lib/water/csv";
+import {
+  buildLogsCsv,
+  csvFilename,
+  selectLogsForCsv,
+  type CsvExportScope,
+} from "@/lib/water/csv";
+import {
+  DEFAULT_LOG_VIEW,
+  filterLogs,
+  sortLogs,
+  type LogViewState,
+} from "@/lib/water/logView";
 import {
   availableMonths,
   buildHistory,
@@ -17,12 +29,10 @@ import {
   MAX_ENTRY_ML,
   QUICK_ADD_ML,
   type HistoryOutcome,
-  type WaterLog,
 } from "@/lib/water/rules";
 import {
   addDays,
   formatDateLabel,
-  formatManilaTime,
   formatMonthLabel,
   manilaDate,
   monthBounds,
@@ -38,6 +48,13 @@ const OUTCOME_FILTERS: { value: HistoryOutcome; label: string }[] = [
   { value: "missed", label: "Missed" },
 ];
 
+const EXPORT_OPTIONS: { scope: CsvExportScope; label: string }[] = [
+  { scope: "all", label: "Export All Records" },
+  { scope: "filtered", label: "Export Current Filtered Results" },
+  { scope: "active", label: "Export Active Records" },
+  { scope: "voided", label: "Export Voided Records" },
+];
+
 export default function Tracker() {
   const [today, setToday] = useState(() => manilaDate(new Date()));
   const {
@@ -47,6 +64,7 @@ export default function Tracker() {
     ensureLoadedFrom,
     addLog,
     voidLog,
+    voidLogsByIds,
     voidAllToday,
     setGoal,
     fetchAllLogsForExport,
@@ -54,16 +72,15 @@ export default function Tracker() {
 
   const [busy, setBusy] = useState(false);
   const [exporting, setExporting] = useState(false);
+  const [exportMenuOpen, setExportMenuOpen] = useState(false);
   const [actionError, setActionError] = useState<string | null>(null);
   const [manual, setManual] = useState("");
   const [warning, setWarning] = useState<Warning | null>(null);
-  const [voidTarget, setVoidTarget] = useState<WaterLog | null>(null);
-  const [voidReason, setVoidReason] = useState("");
-  const [voidAllOpen, setVoidAllOpen] = useState(false);
-  const [voidAllReason, setVoidAllReason] = useState("");
+  const [logView, setLogView] = useState<LogViewState>(DEFAULT_LOG_VIEW);
   const [historyOutcome, setHistoryOutcome] = useState<HistoryOutcome>("all");
   const [historyMonth, setHistoryMonth] = useState<string>("recent");
   const [celebrate, setCelebrate] = useState(false);
+  const exportMenuRef = useRef<HTMLDivElement>(null);
 
   // Day resets at midnight Asia/Manila (timer, plus a check when the tab wakes up).
   useEffect(() => {
@@ -81,6 +98,28 @@ export default function Tracker() {
     document.addEventListener("visibilitychange", check);
     return () => document.removeEventListener("visibilitychange", check);
   }, []);
+
+  // Close the export popover on Escape or outside click.
+  useEffect(() => {
+    if (!exportMenuOpen) return;
+    const onKey = (e: KeyboardEvent) => {
+      if (e.key === "Escape") setExportMenuOpen(false);
+    };
+    const onPointerDown = (e: PointerEvent) => {
+      if (
+        exportMenuRef.current &&
+        !exportMenuRef.current.contains(e.target as Node)
+      ) {
+        setExportMenuOpen(false);
+      }
+    };
+    document.addEventListener("keydown", onKey);
+    document.addEventListener("pointerdown", onPointerDown);
+    return () => {
+      document.removeEventListener("keydown", onKey);
+      document.removeEventListener("pointerdown", onPointerDown);
+    };
+  }, [exportMenuOpen]);
 
   const status = useMemo(() => (data ? dayStatus(today, data) : null), [data, today]);
   const months = useMemo(
@@ -102,17 +141,13 @@ export default function Tracker() {
   }, [data, today, activeMonth, historyOutcome]);
 
   const todaysLogs = useMemo(
-    () =>
-      data
-        ? data.logs
-            .filter((l) => l.log_date === today)
-            .sort((a, b) => Date.parse(b.logged_at) - Date.parse(a.logged_at))
-        : [],
+    () => (data ? data.logs.filter((l) => l.log_date === today) : []),
     [data, today],
   );
-  const activeTodaysLogs = useMemo(
-    () => todaysLogs.filter((l) => l.voided_at === null),
-    [todaysLogs],
+
+  const filteredTodaysLogs = useMemo(
+    () => sortLogs(filterLogs(todaysLogs, logView), logView.sort),
+    [todaysLogs, logView],
   );
 
   // Celebrate when the goal is reached while the app is open (from any device).
@@ -134,7 +169,7 @@ export default function Tracker() {
     };
   }, [met, today]);
 
-  async function run(action: () => Promise<void>) {
+  const run = useCallback(async (action: () => Promise<void>) => {
     setBusy(true);
     setActionError(null);
     try {
@@ -144,7 +179,28 @@ export default function Tracker() {
     } finally {
       setBusy(false);
     }
-  }
+  }, []);
+
+  const handleVoidOne = useCallback(
+    (id: string, reason: string) => {
+      void run(() => voidLog(id, reason));
+    },
+    [run, voidLog],
+  );
+
+  const handleVoidSelected = useCallback(
+    (ids: string[], reason: string) => {
+      void run(() => voidLogsByIds(ids, today, reason));
+    },
+    [run, voidLogsByIds, today],
+  );
+
+  const handleVoidAll = useCallback(
+    (reason: string) => {
+      void run(() => voidAllToday(today, reason));
+    },
+    [run, voidAllToday, today],
+  );
 
   function selectMonth(value: string) {
     setHistoryMonth(value);
@@ -155,17 +211,21 @@ export default function Tracker() {
     }
   }
 
-  async function handleExportCsv() {
+  async function handleExportCsv(scope: CsvExportScope) {
+    setExportMenuOpen(false);
     setExporting(true);
     setActionError(null);
     try {
-      const allLogs = await fetchAllLogsForExport();
-      const csv = buildLogsCsv(allLogs);
+      const targetLogs =
+        scope === "filtered"
+          ? selectLogsForCsv([], "filtered", filteredTodaysLogs)
+          : selectLogsForCsv(await fetchAllLogsForExport(), scope);
+      const csv = buildLogsCsv(targetLogs);
       const blob = new Blob([csv], { type: "text/csv;charset=utf-8" });
       const url = URL.createObjectURL(blob);
       const a = document.createElement("a");
       a.href = url;
-      a.download = csvFilename(today);
+      a.download = csvFilename(today, scope);
       document.body.appendChild(a);
       a.click();
       a.remove();
@@ -309,65 +369,46 @@ export default function Tracker() {
       </div>
 
       <div className={styles.colB}>
-        <section aria-labelledby="log-h" className={`glass ${styles.card}`}>
-          <div className={styles.cardHeader}>
-            <h2 id="log-h">Today&apos;s log</h2>
-            {activeTodaysLogs.length > 0 && (
-              <button
-                type="button"
-                className={styles.link}
-                disabled={busy}
-                onClick={() => {
-                  setVoidAllReason("");
-                  setVoidAllOpen(true);
-                }}
-              >
-                Void all
-              </button>
-            )}
-          </div>
-          {todaysLogs.length === 0 ? (
-            <p>Nothing logged yet today.</p>
-          ) : (
-            <ul className={styles.list}>
-              {todaysLogs.map((l) => (
-                <li key={l.id} className={l.voided_at ? styles.voided : undefined}>
-                  <span className={styles.time}>{formatManilaTime(l.logged_at)}</span>
-                  <span className={styles.amount}>{formatMl(l.amount_ml)}</span>
-                  {l.voided_at ? (
-                    <span className={styles.tag}>
-                      void{l.void_reason ? `: ${l.void_reason}` : ""}
-                    </span>
-                  ) : (
-                    <button
-                      type="button"
-                      className={styles.link}
-                      disabled={busy}
-                      onClick={() => {
-                        setVoidReason("");
-                        setVoidTarget(l);
-                      }}
-                    >
-                      Void
-                    </button>
-                  )}
-                </li>
-              ))}
-            </ul>
-          )}
-        </section>
+        <TodaysLog
+          logs={todaysLogs}
+          busy={busy}
+          view={logView}
+          onViewChange={setLogView}
+          onVoidOne={handleVoidOne}
+          onVoidSelected={handleVoidSelected}
+          onVoidAll={handleVoidAll}
+        />
 
         <section aria-labelledby="hist-h" className={`glass ${styles.card}`}>
           <div className={styles.cardHeader}>
             <h2 id="hist-h">History</h2>
-            <button
-              type="button"
-              className={styles.subtleBtn}
-              disabled={exporting}
-              onClick={() => void handleExportCsv()}
-            >
-              {exporting ? "Exporting…" : "Export CSV"}
-            </button>
+            <div className={styles.exportWrap} ref={exportMenuRef}>
+              <button
+                type="button"
+                className={styles.subtleBtn}
+                disabled={exporting}
+                aria-haspopup="menu"
+                aria-expanded={exportMenuOpen}
+                onClick={() => setExportMenuOpen((o) => !o)}
+              >
+                {exporting ? "Exporting…" : "Export CSV ▾"}
+              </button>
+              {exportMenuOpen && (
+                <div role="menu" className={`glass ${styles.exportMenu}`}>
+                  {EXPORT_OPTIONS.map(({ scope, label }) => (
+                    <button
+                      key={scope}
+                      type="button"
+                      role="menuitem"
+                      className={styles.exportItem}
+                      onClick={() => void handleExportCsv(scope)}
+                    >
+                      {label}
+                    </button>
+                  ))}
+                </div>
+              )}
+            </div>
           </div>
 
           {months.length > 0 && (
@@ -447,64 +488,6 @@ export default function Tracker() {
             than 1 L in an hour.
           </p>
         )}
-      </ConfirmDialog>
-
-      <ConfirmDialog
-        open={voidTarget !== null}
-        title="Void this entry?"
-        confirmLabel="Void entry"
-        busy={busy}
-        onCancel={() => setVoidTarget(null)}
-        onConfirm={() => {
-          const t = voidTarget;
-          setVoidTarget(null);
-          if (t) void run(() => voidLog(t.id, voidReason));
-        }}
-      >
-        {voidTarget && (
-          <>
-            <p>
-              {formatMl(voidTarget.amount_ml)} at {formatManilaTime(voidTarget.logged_at)}.
-              It stays in the log, marked void, and no longer counts. This can&apos;t be
-              undone.
-            </p>
-            <label htmlFor="void-reason">Reason (optional)</label>
-            <input
-              id="void-reason"
-              type="text"
-              maxLength={200}
-              value={voidReason}
-              onChange={(e) => setVoidReason(e.target.value)}
-            />
-          </>
-        )}
-      </ConfirmDialog>
-
-      <ConfirmDialog
-        open={voidAllOpen}
-        title="Void all of today's entries?"
-        confirmLabel="Void all"
-        busy={busy}
-        onCancel={() => setVoidAllOpen(false)}
-        onConfirm={() => {
-          setVoidAllOpen(false);
-          void run(() => voidAllToday(today, voidAllReason));
-        }}
-      >
-        <p>
-          {activeTodaysLogs.length}{" "}
-          {activeTodaysLogs.length === 1 ? "entry" : "entries"} (
-          {formatMl(status.intake)}) logged today will be marked void and no longer
-          count. Nothing is deleted, and this can&apos;t be undone.
-        </p>
-        <label htmlFor="void-all-reason">Reason (optional)</label>
-        <input
-          id="void-all-reason"
-          type="text"
-          maxLength={200}
-          value={voidAllReason}
-          onChange={(e) => setVoidAllReason(e.target.value)}
-        />
       </ConfirmDialog>
     </div>
   );

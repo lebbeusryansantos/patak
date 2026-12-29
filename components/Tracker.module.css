@@ -60,6 +60,42 @@
   white-space: nowrap;
 }
 
+.exportWrap {
+  position: relative;
+}
+
+.exportMenu {
+  --glass-bg: var(--glass-bg-strong);
+  position: absolute;
+  right: 0;
+  top: calc(100% + 0.3rem);
+  z-index: 15;
+  min-width: 15.5rem;
+  max-width: calc(100vw - 2rem);
+  padding: 0.35rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.15rem;
+}
+
+.exportItem {
+  width: 100%;
+  justify-content: flex-start;
+  text-align: left;
+  background: transparent;
+  border: 0;
+  box-shadow: none;
+  border-radius: 0.75rem;
+  color: var(--ink);
+  font-size: 0.86rem;
+  padding: 0.45rem 0.75rem;
+}
+
+.exportItem:hover:not(:disabled) {
+  background: rgb(207 227 250 / 0.7);
+  filter: none;
+}
+
 .filters {
   display: flex;
   flex-wrap: wrap;

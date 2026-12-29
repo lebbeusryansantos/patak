@@ -40,13 +40,13 @@ export const metadata: Metadata = {
 const FEATURES = [
   { icon: DropPlusIcon, title: "+550 ml & manual", sub: "Water only (1–5,000 ml)" },
   { icon: ToggleIcon, title: "2 L or 3 L goal", sub: "Past days kept" },
-  { icon: ShieldBanIcon, title: "Void, never delete", sub: "Single or void all today" },
+  { icon: ShieldBanIcon, title: "Void, never delete", sub: "Single, bulk, or all today" },
   { icon: VesselIcon, title: "Live fill vessel", sub: "Calm pale-blue 100%" },
   { icon: ClockAlertIcon, title: "1 L / hr warning", sub: "Dismissible safety check" },
   { icon: MoonIcon, title: "Manila midnight", sub: "Auto daily reset" },
   { icon: SyncIcon, title: "Phone & PC sync", sub: "Supabase Realtime" },
-  { icon: ListCheckIcon, title: "History filters", sub: "All, Met, Missed & month" },
-  { icon: DownloadIcon, title: "Export CSV", sub: "All logs, no IDs" },
+  { icon: ListCheckIcon, title: "Filter, sort & group", sub: "Log & history views" },
+  { icon: DownloadIcon, title: "Export CSV", sub: "All, filtered, active, voided" },
   { icon: PhoneAddIcon, title: "Home Screen icon", sub: "Standalone display" },
 ];
 

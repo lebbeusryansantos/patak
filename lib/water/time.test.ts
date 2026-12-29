@@ -1,7 +1,10 @@
 import { describe, expect, it } from "vitest";
 import {
   addDays,
+  formatHourRange,
+  formatManilaDateTime,
   manilaDate,
+  manilaHour,
   msUntilNextManilaMidnight,
 } from "./time";
 
@@ -34,5 +37,14 @@ describe("msUntilNextManilaMidnight", () => {
   it("is a full day just after midnight", () => {
     const now = new Date("2026-12-31T16:00:00Z"); // 00:00 Manila, 1 Jan
     expect(msUntilNextManilaMidnight(now)).toBe(24 * 60 * 60 * 1000);
+  });
+});
+
+describe("manilaHour and format helpers", () => {
+  it("returns 0-23 in Asia/Manila (never 24)", () => {
+    expect(manilaHour("2026-12-29T16:00:00Z")).toBe(0); // 00:00 Manila
+    expect(manilaHour("2026-12-29T15:59:00Z")).toBe(23); // 23:59 Manila
+    expect(formatHourRange(0)).toBe("00:00 – 00:59");
+    expect(formatManilaDateTime("2026-12-29T16:35:00Z")).toBe("2026-12-30 00:35");
   });
 });

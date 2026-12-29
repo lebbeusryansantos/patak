@@ -7,9 +7,20 @@ const dayFormatter = new Intl.DateTimeFormat("en-CA", {
   day: "2-digit",
 });
 
+const hourFormatter = new Intl.DateTimeFormat("en-GB", {
+  timeZone: MANILA,
+  hour: "2-digit",
+  hourCycle: "h23",
+});
+
 /** The Asia/Manila calendar day of an instant, as "YYYY-MM-DD". */
 export function manilaDate(instant: Date): string {
   return dayFormatter.format(instant);
+}
+
+/** The Asia/Manila hour (0-23) of an ISO timestamp. */
+export function manilaHour(iso: string): number {
+  return Number(hourFormatter.format(new Date(iso)));
 }
 
 /** Calendar arithmetic on "YYYY-MM-DD" strings (no time zone involved). */
@@ -64,4 +75,14 @@ export function formatManilaTime(iso: string): string {
     minute: "2-digit",
     timeZone: MANILA,
   });
+}
+
+export function formatManilaDateTime(iso: string): string {
+  const d = new Date(iso);
+  return `${manilaDate(d)} ${formatManilaTime(iso)}`;
+}
+
+export function formatHourRange(hour: number): string {
+  const hh = String(hour).padStart(2, "0");
+  return `${hh}:00 – ${hh}:59`;
 }

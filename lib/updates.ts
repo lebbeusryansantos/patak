@@ -16,6 +16,25 @@ export type UpdateRelease = {
  */
 export const UPDATES: UpdateRelease[] = [
   {
+    id: "todays-log-upgrade",
+    phase: "Update",
+    title: "Today's Log Organization, Filtering, Bulk Void & Export",
+    date: "2026-12-29",
+    major: [
+      "Added status filters (All, Active, Voided with live counts), a compact log summary, sorting (newest, oldest, highest, lowest, recently voided), and collapsible grouping by status, Manila hour, or time of day.",
+      "Added amount filtering (exact, min, max, custom range, and 250 / 500 / 550 / 1,000 ml presets) with a one-tap Clear filters reset.",
+      "Added bulk selection and scoped bulk voiding alongside single-entry voiding and preset optional void reasons.",
+      "Upgraded CSV export with four choices (All, Current Filtered Results, Active, Voided) including status and void timestamps, plus Load More pagination for long logs.",
+    ],
+    minor: [
+      "Added Home Screen support (manifest and icy water-drop icons), history outcome/month filters, and a floating Back to top button.",
+      "Expanded the automated Vitest suite to cover filtering, sorting, grouping, bulk voiding, pagination, CSV scopes, and Realtime deduplication.",
+    ],
+    fixes: [
+      "Preserved the strict append-only void behavior without altering database immutability.",
+    ],
+  },
+  {
     id: "phase-4",
     phase: "Phase 4",
     title: "About, Updates & Icy Restyle",
