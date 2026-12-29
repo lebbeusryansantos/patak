@@ -1,0 +1,176 @@
+.tracker {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+}
+
+.card {
+  border: 1px solid #cfeff4;
+  border-radius: 0.9rem;
+  padding: 1rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.6rem;
+}
+
+.card h2 {
+  margin: 0;
+  font-size: 1rem;
+}
+
+.card p {
+  margin: 0;
+}
+
+.big {
+  font-size: 2rem;
+  font-weight: 600;
+}
+
+.big span {
+  font-size: 1rem;
+  font-weight: 400;
+}
+
+.goals {
+  display: flex;
+  gap: 0.5rem;
+}
+
+.on {
+  background: var(--cyan);
+  color: #002b31;
+}
+
+.off {
+  background: transparent;
+  color: inherit;
+}
+
+.quick {
+  font-size: 1.25rem;
+  padding: 1rem;
+}
+
+.manual {
+  display: flex;
+  flex-direction: column;
+  gap: 0.3rem;
+}
+
+.manual div {
+  display: flex;
+  gap: 0.5rem;
+}
+
+.manual input,
+.card input {
+  font: inherit;
+  padding: 0.6rem;
+  border: 1px solid #9aa;
+  border-radius: 0.5rem;
+  min-width: 0;
+  flex: 1;
+}
+
+.error {
+  color: #b00020;
+}
+
+.celebrate {
+  margin: 0;
+  padding: 0.9rem 1rem;
+  border-radius: 0.9rem;
+  background: var(--cyan);
+  color: #002b31;
+  font-weight: 600;
+  text-align: center;
+  animation: pop 0.5s ease-out;
+}
+
+@keyframes pop {
+  from {
+    transform: scale(0.9);
+    opacity: 0;
+  }
+  to {
+    transform: scale(1);
+    opacity: 1;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .celebrate {
+    animation: none;
+  }
+}
+
+.list,
+.history {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+}
+
+.list li,
+.history li {
+  display: flex;
+  gap: 0.75rem;
+  align-items: center;
+  padding: 0.5rem 0;
+  border-top: 1px solid #e3f4f7;
+}
+
+.list li:first-child,
+.history li:first-child {
+  border-top: 0;
+}
+
+.time {
+  color: #567;
+  min-width: 3.2rem;
+}
+
+.amount {
+  flex: 1;
+}
+
+.voided .time,
+.voided .amount {
+  text-decoration: line-through;
+  color: #889;
+}
+
+.tag {
+  font-size: 0.85rem;
+  color: #889;
+}
+
+.link {
+  background: transparent;
+  color: #006c7a;
+  border: 0;
+  padding: 0.3rem 0.5rem;
+  text-decoration: underline;
+}
+
+.history li {
+  flex-wrap: wrap;
+  justify-content: space-between;
+}
+
+.hdate {
+  min-width: 9rem;
+}
+
+.met {
+  color: #00785a;
+  font-weight: 600;
+}
+
+.missed {
+  color: #9a5b00;
+  font-weight: 600;
+}

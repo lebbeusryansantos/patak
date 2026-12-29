@@ -1,0 +1,36 @@
+.dialog {
+  border: 1px solid #b6e9f0;
+  border-radius: 1rem;
+  padding: 0;
+  max-width: min(24rem, calc(100vw - 2rem));
+  width: 100%;
+}
+
+.dialog::backdrop {
+  background: rgb(0 0 0 / 0.4);
+}
+
+.body {
+  padding: 1.25rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+}
+
+.body h2 {
+  margin: 0;
+  font-size: 1.15rem;
+}
+
+.actions {
+  display: flex;
+  gap: 0.5rem;
+  justify-content: flex-end;
+  flex-wrap: wrap;
+}
+
+.secondary {
+  background: transparent;
+  color: inherit;
+  border-color: #9aa;
+}

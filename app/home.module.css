@@ -1,8 +1,27 @@
 .main {
   max-width: 32rem;
   margin: 0 auto;
-  padding: 2rem 1.25rem;
+  padding: 1.5rem 1.25rem 3rem;
   display: flex;
   flex-direction: column;
-  gap: 0.75rem;
+  gap: 1rem;
+}
+
+.header {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 1rem;
+}
+
+.header h1 {
+  margin: 0;
+  font-size: 1.3rem;
+}
+
+.who {
+  margin: 0.2rem 0 0;
+  font-size: 0.85rem;
+  color: #567;
+  overflow-wrap: anywhere;
 }

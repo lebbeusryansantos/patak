@@ -1,5 +1,6 @@
 import { redirect } from "next/navigation";
 import { createClient } from "@/lib/supabase/server";
+import Tracker from "@/components/Tracker";
 import styles from "./home.module.css";
 
 export default async function Home() {
@@ -18,14 +19,16 @@ export default async function Home() {
 
   return (
     <main className={styles.main}>
-      <h1>Patak: Hydrated this 2027</h1>
-      <p>
-        Signed in as <strong>{user.email}</strong>
-      </p>
-      <p>Phase 1 check: login and database are working. Logging comes in Phase 2.</p>
-      <form action="/auth/signout" method="post">
-        <button type="submit">Sign out</button>
-      </form>
+      <header className={styles.header}>
+        <div>
+          <h1>Patak: Hydrated this 2027</h1>
+          <p className={styles.who}>Signed in as {user.email}</p>
+        </div>
+        <form action="/auth/signout" method="post">
+          <button type="submit">Sign out</button>
+        </form>
+      </header>
+      <Tracker />
     </main>
   );
 }
