@@ -19,13 +19,15 @@ export default async function Home() {
 
   return (
     <main className={styles.main}>
-      <header className={styles.header}>
+      <header className={`glass ${styles.header}`}>
         <div>
           <h1>Patak: Hydrated this 2027</h1>
           <p className={styles.who}>Signed in as {user.email}</p>
         </div>
         <form action="/auth/signout" method="post">
-          <button type="submit">Sign out</button>
+          <button type="submit" className={styles.signout}>
+            Sign out
+          </button>
         </form>
       </header>
       <Tracker />

@@ -2,6 +2,7 @@
 
 import { useEffect, useMemo, useRef, useState } from "react";
 import ConfirmDialog from "./ConfirmDialog";
+import Vessel from "./Vessel";
 import { useWaterData } from "@/lib/water/useWaterData";
 import {
   buildHistory,
@@ -134,8 +135,10 @@ export default function Tracker() {
         </p>
       )}
 
-      <section aria-labelledby="today-h" className={styles.card}>
+      <div className={styles.colA}>
+      <section aria-labelledby="today-h" className={`glass ${styles.card}`}>
         <h2 id="today-h">Today · {formatDateLabel(today)}</h2>
+        <Vessel fraction={status.intake / status.target} met={status.met} />
         {status.met ? (
           <p className={styles.big}>Goal met 🎉</p>
         ) : (
@@ -175,7 +178,7 @@ export default function Tracker() {
         </div>
       </section>
 
-      <section aria-labelledby="add-h" className={styles.card}>
+      <section aria-labelledby="add-h" className={`glass ${styles.card}`}>
         <h2 id="add-h">Add water</h2>
         <button
           type="button"
@@ -216,7 +219,10 @@ export default function Tracker() {
         )}
       </section>
 
-      <section aria-labelledby="log-h" className={styles.card}>
+      </div>
+
+      <div className={styles.colB}>
+      <section aria-labelledby="log-h" className={`glass ${styles.card}`}>
         <h2 id="log-h">Today&apos;s log</h2>
         {todaysLogs.length === 0 ? (
           <p>Nothing logged yet today.</p>
@@ -249,7 +255,7 @@ export default function Tracker() {
         )}
       </section>
 
-      <section aria-labelledby="hist-h" className={styles.card}>
+      <section aria-labelledby="hist-h" className={`glass ${styles.card}`}>
         <h2 id="hist-h">History</h2>
         {history.length === 0 ? (
           <p>No past days yet. Yesterday and earlier will appear here.</p>
@@ -272,6 +278,8 @@ export default function Tracker() {
           </ol>
         )}
       </section>
+
+      </div>
 
       <ConfirmDialog
         open={warning !== null}

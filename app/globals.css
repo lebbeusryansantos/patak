@@ -1,34 +1,161 @@
 :root {
+  color-scheme: light;
+
   --cyan: #00c8e0;
+  --cyan-light: #6aeaf8;
+  --cyan-deep: #0096ab;
+
+  /* Dark teal ink on frosted glass: well above WCAG AA contrast. */
+  --ink: #062a33;
+  --ink-soft: #33545e;
+
+  --glass-bg: rgb(255 255 255 / 0.5);
+  --glass-bg-strong: rgb(255 255 255 / 0.78);
+  --glass-border: rgb(255 255 255 / 0.75);
+  --glass-shadow:
+    0 8px 32px rgb(0 110 130 / 0.18), inset 0 1px 0 rgb(255 255 255 / 0.95),
+    inset 0 -1px 0 rgb(255 255 255 / 0.3);
+  --radius: 1.5rem;
 }
 
 * {
   box-sizing: border-box;
 }
 
-html,
+html {
+  background: #d4f5fa;
+  min-height: 100%;
+  -webkit-text-size-adjust: 100%;
+}
+
 body {
   margin: 0;
-  padding: 0;
-}
-
-body {
+  min-height: 100dvh;
   font-family: var(--font-geist-sans), system-ui, sans-serif;
-  color: #0b1f24;
-  background: #fff;
+  line-height: 1.45;
+  color: var(--ink);
+  padding-left: env(safe-area-inset-left);
+  padding-right: env(safe-area-inset-right);
+  padding-bottom: env(safe-area-inset-bottom);
 }
 
+/* Soft colour fields behind everything, so the glass has something to blur. */
+body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  background:
+    radial-gradient(60rem 40rem at 8% -10%, rgb(0 200 224 / 0.55), transparent 60%),
+    radial-gradient(50rem 40rem at 100% 25%, rgb(90 150 255 / 0.32), transparent 60%),
+    radial-gradient(55rem 40rem at 25% 112%, rgb(0 200 224 / 0.45), transparent 60%),
+    linear-gradient(180deg, #eafcff, #c9f3f9);
+}
+
+h1,
+h2 {
+  line-height: 1.2;
+}
+
+/* ---------- Liquid glass surface ---------- */
+.glass {
+  background: var(--glass-bg);
+  -webkit-backdrop-filter: blur(24px) saturate(180%);
+  backdrop-filter: blur(24px) saturate(180%);
+  border: 1px solid var(--glass-border);
+  box-shadow: var(--glass-shadow);
+  border-radius: var(--radius);
+}
+
+@supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
+  .glass {
+    background: rgb(255 255 255 / 0.88);
+  }
+}
+
+@media (prefers-reduced-transparency: reduce) {
+  .glass {
+    background: #fff;
+    -webkit-backdrop-filter: none;
+    backdrop-filter: none;
+  }
+}
+
+@media (prefers-contrast: more) {
+  .glass {
+    border-color: var(--ink);
+  }
+}
+
+/* ---------- Controls ---------- */
 button {
   font: inherit;
-  padding: 0.7rem 1.2rem;
-  border-radius: 0.6rem;
-  border: 1px solid var(--cyan);
-  background: var(--cyan);
-  color: #002b31;
+  font-weight: 600;
+  min-height: 2.75rem; /* comfortable tap target */
+  padding: 0.6rem 1.2rem;
+  border-radius: 999px;
+  border: 1px solid rgb(255 255 255 / 0.75);
+  color: #00262c;
+  background: linear-gradient(180deg, var(--cyan-light) 0%, var(--cyan) 55%, #00b3cb 100%);
+  box-shadow:
+    0 6px 16px rgb(0 160 185 / 0.35),
+    inset 0 1px 0 rgb(255 255 255 / 0.85);
   cursor: pointer;
+  touch-action: manipulation;
+  transition:
+    transform 0.15s ease,
+    filter 0.15s ease,
+    box-shadow 0.15s ease;
+}
+
+button:hover:not(:disabled) {
+  filter: brightness(1.06);
+}
+
+button:active:not(:disabled) {
+  transform: scale(0.97);
 }
 
 button:disabled {
-  opacity: 0.6;
-  cursor: default;
+  opacity: 0.55;
+  cursor: not-allowed;
+}
+
+button:focus-visible,
+input:focus-visible {
+  outline: 3px solid var(--ink);
+  outline-offset: 2px;
+}
+
+input[type="text"],
+input[type="number"] {
+  font: inherit;
+  font-size: 1rem; /* 16px+ stops iOS zooming in on focus */
+  min-height: 2.75rem;
+  padding: 0.6rem 0.9rem;
+  color: var(--ink);
+  background: rgb(255 255 255 / 0.75);
+  border: 1px solid rgb(6 42 51 / 0.3);
+  border-radius: 0.9rem;
+}
+
+input::placeholder {
+  color: #4c6c76;
+}
+
+label {
+  font-size: 0.9rem;
+  font-weight: 600;
+  color: var(--ink-soft);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
 }

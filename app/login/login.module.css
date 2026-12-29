@@ -1,15 +1,46 @@
 .main {
   min-height: 100dvh;
   display: flex;
-  flex-direction: column;
   align-items: center;
   justify-content: center;
+  padding: max(1.5rem, env(safe-area-inset-top)) 1.5rem
+    max(1.5rem, env(safe-area-inset-bottom));
+}
+
+.card {
+  width: 100%;
+  max-width: 22rem;
+  padding: 2rem 1.5rem;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
   gap: 0.75rem;
-  padding: 1.5rem;
   text-align: center;
 }
 
-.error {
-  color: #b00020;
+.drop {
+  width: 3.5rem;
+  height: 3.5rem;
+  filter: drop-shadow(0 8px 14px rgb(0 150 171 / 0.4));
+}
+
+.card h1 {
+  margin: 0;
+  font-size: 2rem;
+}
+
+.card p {
+  margin: 0;
+  color: var(--ink-soft);
+}
+
+.card button {
+  margin-top: 0.5rem;
+  width: 100%;
+}
+
+.card .error {
+  color: #a3001b;
+  font-weight: 500;
   max-width: 20rem;
 }

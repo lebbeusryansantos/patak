@@ -24,14 +24,37 @@ export default async function LoginPage({
 
   return (
     <main className={styles.main}>
-      <h1>Patak</h1>
-      <p>Hydrated this 2027</p>
-      <GoogleButton />
-      {message && (
-        <p role="alert" className={styles.error}>
-          {message}
-        </p>
-      )}
+      <div className={`glass ${styles.card}`}>
+        <svg className={styles.drop} viewBox="0 0 64 64" aria-hidden="true" focusable="false">
+          <defs>
+            <linearGradient id="drop-fill" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0" stopColor="#6aeaf8" />
+              <stop offset="0.5" stopColor="#00c8e0" />
+              <stop offset="1" stopColor="#0096ab" />
+            </linearGradient>
+          </defs>
+          <path
+            d="M32 4C32 4 12 26 12 40a20 20 0 0 0 40 0C52 26 32 4 32 4Z"
+            fill="url(#drop-fill)"
+          />
+          <path
+            d="M22 38c0-6 4-12 7-16"
+            fill="none"
+            stroke="#fff"
+            strokeOpacity="0.75"
+            strokeWidth="3"
+            strokeLinecap="round"
+          />
+        </svg>
+        <h1>Patak</h1>
+        <p>Hydrated this 2027</p>
+        <GoogleButton />
+        {message && (
+          <p role="alert" className={styles.error}>
+            {message}
+          </p>
+        )}
+      </div>
     </main>
   );
 }

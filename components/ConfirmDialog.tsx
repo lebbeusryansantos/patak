@@ -37,7 +37,7 @@ export default function ConfirmDialog({
   return (
     <dialog
       ref={ref}
-      className={styles.dialog}
+      className={`glass ${styles.dialog}`}
       aria-labelledby="confirm-title"
       onCancel={(e) => {
         e.preventDefault(); // let React state close it
