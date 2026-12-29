@@ -133,10 +133,15 @@ function TodaysLogInner({
     [page.items, view.groupBy],
   );
 
-  // Scope bulk selection strictly to currently visible active entries.
+  // Scope bulk selection strictly to currently visible (uncollapsed) active entries.
   const visibleActiveLogs = useMemo(
-    () => page.items.filter((l) => l.voided_at === null),
-    [page.items],
+    () =>
+      groups.flatMap((g) =>
+        view.groupBy !== "none" && collapsedGroups[g.key]
+          ? []
+          : g.logs.filter((l) => l.voided_at === null),
+      ),
+    [groups, view.groupBy, collapsedGroups],
   );
   const visibleActiveMap = useMemo(
     () => new Map(visibleActiveLogs.map((l) => [l.id, l])),
@@ -166,6 +171,7 @@ function TodaysLogInner({
 
   function clearFilters() {
     setVisibleCount(DEFAULT_LOG_PAGE_SIZE);
+    setCollapsedGroups({});
     onViewChange(DEFAULT_LOG_VIEW);
   }
 
@@ -522,7 +528,7 @@ function TodaysLogInner({
             </div>
           )}
 
-          {selectMode && (
+          {selectMode && summary.activeCount > 0 && (
             <div className={styles.bulkBar} role="region" aria-label="Bulk selection">
               <span className={styles.bulkCount}>
                 <strong>{validSelectedIds.length}</strong> selected

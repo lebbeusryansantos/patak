@@ -59,6 +59,21 @@ describe("summarizeLogs and active intake", () => {
     });
     expect(s.activeIntakeMl).toBe(intakeForDate(SAMPLE_LOGS, "2026-12-29"));
   });
+
+  it("handles all entries voided cleanly with zero active intake", () => {
+    const allVoided = SAMPLE_LOGS.map((l) => ({
+      ...l,
+      voided_at: l.voided_at ?? new Date("2026-12-29T23:00:00+08:00").toISOString(),
+    }));
+    expect(summarizeLogs(allVoided)).toEqual({
+      totalCount: 5,
+      activeCount: 0,
+      voidedCount: 5,
+      activeIntakeMl: 0,
+    });
+    expect(filterLogs(allVoided, { status: "active", amount: { mode: "any" } })).toEqual([]);
+    expect(groupLogs(allVoided, "status").map((g) => g.label)).toEqual(["Voided"]);
+  });
 });
 
 describe("status filtering", () => {
