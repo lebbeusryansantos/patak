@@ -15,7 +15,9 @@ import {
   DownloadIcon,
   DropMinusIcon,
   DropPlusIcon,
+  ExternalLinkIcon,
   FlaskIcon,
+  GitHubIcon,
   GlobeIcon,
   LayersIcon,
   ListCheckIcon,
@@ -267,6 +269,18 @@ export default function AboutPage() {
               {name}
             </span>
           ))}
+        </div>
+        <div className={styles.sourceRow}>
+          <a
+            href="https://github.com/lebbeusryansantos/patak"
+            target="_blank"
+            rel="noopener noreferrer"
+            className={styles.sourceLink}
+          >
+            <GitHubIcon />
+            <span>View source on GitHub</span>
+            <ExternalLinkIcon className={styles.extIcon} />
+          </a>
         </div>
       </section>
 

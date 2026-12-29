@@ -36,11 +36,11 @@ Access is locked strictly to my own Google account at three layers: Google OAuth
 
 ## Screenshots
 
-> **Reminder before committing screenshots:** blur or crop out the `Signed in as ...` email in the tracker header before adding images here.
+Portfolio screenshots captured with safe demo data (no personal email or production records) are in [docs/screenshots/linkedin/](docs/screenshots/linkedin/README.md).
 
-- Desktop view (`1280×600`): *(add screenshot here)*
-- Phone view (`390×700`): *(add screenshot here)*
-- Calm 100% goal-met state: *(add screenshot here)*
+![Patak desktop tracker](docs/screenshots/linkedin/01-tracker-desktop.png)
+
+*(If you ever replace these with live screenshots from your own session, blur or crop out the `Signed in as ...` email in the tracker header.)*
 
 ---
 
