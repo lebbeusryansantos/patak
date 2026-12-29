@@ -28,7 +28,7 @@ export const UPDATES: UpdateRelease[] = [
     ],
     minor: [
       "Added Home Screen support (manifest and icy water-drop icons), history outcome/month filters, and a floating Back to top button.",
-      "Expanded the automated Vitest suite to cover filtering, sorting, grouping, bulk voiding, pagination, CSV scopes, and Realtime deduplication.",
+      "Expanded the automated Vitest suite to 56 passing tests, covering filtering, sorting, grouping, bulk voiding, pagination, CSV scopes, and Realtime deduplication.",
     ],
     fixes: [
       "Preserved the strict append-only void behavior without altering database immutability.",
