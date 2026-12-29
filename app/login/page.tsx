@@ -1,3 +1,4 @@
+import Link from "next/link";
 import { redirect } from "next/navigation";
 import { createClient } from "@/lib/supabase/server";
 import GoogleButton from "./GoogleButton";
@@ -54,6 +55,11 @@ export default async function LoginPage({
             {message}
           </p>
         )}
+        <nav aria-label="Info" className={styles.links}>
+          <Link href="/about">About</Link>
+          <span aria-hidden="true">·</span>
+          <Link href="/updates">Updates</Link>
+        </nav>
       </div>
     </main>
   );

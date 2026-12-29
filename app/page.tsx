@@ -1,3 +1,4 @@
+import Link from "next/link";
 import { redirect } from "next/navigation";
 import { createClient } from "@/lib/supabase/server";
 import Tracker from "@/components/Tracker";
@@ -24,11 +25,21 @@ export default async function Home() {
           <h1>Patak: Hydrated this 2027</h1>
           <p className={styles.who}>Signed in as {user.email}</p>
         </div>
-        <form action="/auth/signout" method="post">
-          <button type="submit" className={styles.signout}>
-            Sign out
-          </button>
-        </form>
+        <div className={styles.actions}>
+          <nav aria-label="Info" className={styles.nav}>
+            <Link href="/about" className={styles.navLink}>
+              About
+            </Link>
+            <Link href="/updates" className={styles.navLink}>
+              Updates
+            </Link>
+          </nav>
+          <form action="/auth/signout" method="post">
+            <button type="submit" className={styles.signout}>
+              Sign out
+            </button>
+          </form>
+        </div>
       </header>
       <Tracker />
     </main>

@@ -37,6 +37,35 @@
   overflow-wrap: anywhere;
 }
 
+.actions {
+  display: flex;
+  align-items: center;
+  gap: 0.35rem;
+}
+
+.nav {
+  display: flex;
+  align-items: center;
+  gap: 0.15rem;
+}
+
+.navLink {
+  display: inline-flex;
+  align-items: center;
+  min-height: 2.75rem;
+  padding: 0.35rem 0.65rem;
+  border-radius: 999px;
+  font-size: 0.85rem;
+  font-weight: 600;
+  color: var(--ink-soft);
+  text-decoration: none;
+}
+
+.navLink:hover {
+  color: var(--ink);
+  background: rgb(255 255 255 / 0.55);
+}
+
 .signout {
   background: rgb(255 255 255 / 0.65);
   color: var(--ink);

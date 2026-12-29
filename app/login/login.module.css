@@ -44,3 +44,28 @@
   font-weight: 500;
   max-width: 20rem;
 }
+
+.links {
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+  margin-top: 0.25rem;
+  font-size: 0.88rem;
+  color: var(--ink-soft);
+}
+
+.links a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 2.75rem;
+  padding: 0.25rem 0.55rem;
+  border-radius: 999px;
+  color: var(--ink-soft);
+  font-weight: 600;
+  text-decoration: none;
+}
+
+.links a:hover {
+  color: var(--ink);
+  background: rgb(255 255 255 / 0.55);
+}
