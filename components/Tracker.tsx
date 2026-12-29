@@ -136,47 +136,51 @@ export default function Tracker() {
       )}
 
       <div className={styles.colA}>
-      <section aria-labelledby="today-h" className={`glass ${styles.card}`}>
-        <h2 id="today-h">Today · {formatDateLabel(today)}</h2>
-        <Vessel fraction={status.intake / status.target} met={status.met} />
-        {status.met ? (
-          <p className={styles.big}>Goal met 🎉</p>
-        ) : (
-          <p className={styles.big}>
-            {formatMl(status.remaining)} <span>remaining</span>
-          </p>
-        )}
-        <p>
-          {formatMl(status.intake)} of {formatMl(status.target)}
-          {status.carryover > 0 && (
-            <>
-              {" "}
-              ({formatMl(status.baseGoal)} goal + {formatMl(status.carryover)} carried
-              over from yesterday)
-            </>
-          )}
-        </p>
-        {status.met && status.intake > status.target && (
-          <p>{formatMl(status.intake - status.target)} over the goal.</p>
-        )}
+        <section aria-labelledby="today-h" className={`glass ${styles.card}`}>
+          <h2 id="today-h">Today · {formatDateLabel(today)}</h2>
+          <div className={styles.todayHero}>
+            <Vessel fraction={status.intake / status.target} met={status.met} />
+            <div className={styles.todayInfo}>
+              {status.met ? (
+                <p className={styles.big}>Goal met 🎉</p>
+              ) : (
+                <p className={styles.big}>
+                  {formatMl(status.remaining)} <span>remaining</span>
+                </p>
+              )}
+              <p>
+                {formatMl(status.intake)} of {formatMl(status.target)}
+                {status.carryover > 0 && (
+                  <>
+                    {" "}
+                    ({formatMl(status.baseGoal)} goal + {formatMl(status.carryover)} carried
+                    over from yesterday)
+                  </>
+                )}
+              </p>
+              {status.met && status.intake > status.target && (
+                <p>{formatMl(status.intake - status.target)} over the goal.</p>
+              )}
 
-        <div role="group" aria-label="Daily goal" className={styles.goals}>
-          {GOAL_OPTIONS.map((g) => (
-            <button
-              key={g}
-              type="button"
-              aria-pressed={status.baseGoal === g}
-              className={status.baseGoal === g ? styles.on : styles.off}
-              disabled={busy}
-              onClick={() => {
-                if (g !== status.baseGoal) void run(() => setGoal(g, today));
-              }}
-            >
-              {g / 1000} L
-            </button>
-          ))}
-        </div>
-      </section>
+              <div role="group" aria-label="Daily goal" className={styles.goals}>
+                {GOAL_OPTIONS.map((g) => (
+                  <button
+                    key={g}
+                    type="button"
+                    aria-pressed={status.baseGoal === g}
+                    className={status.baseGoal === g ? styles.on : styles.off}
+                    disabled={busy}
+                    onClick={() => {
+                      if (g !== status.baseGoal) void run(() => setGoal(g, today));
+                    }}
+                  >
+                    {g / 1000} L
+                  </button>
+                ))}
+              </div>
+            </div>
+          </div>
+        </section>
 
       <section aria-labelledby="add-h" className={`glass ${styles.card}`}>
         <h2 id="add-h">Add water</h2>

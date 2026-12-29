@@ -15,7 +15,7 @@
   --glass-shadow:
     0 8px 32px rgb(0 110 130 / 0.18), inset 0 1px 0 rgb(255 255 255 / 0.95),
     inset 0 -1px 0 rgb(255 255 255 / 0.3);
-  --radius: 1.5rem;
+  --radius: 1.25rem;
 }
 
 * {
@@ -92,7 +92,7 @@ button {
   font: inherit;
   font-weight: 600;
   min-height: 2.75rem; /* comfortable tap target */
-  padding: 0.6rem 1.2rem;
+  padding: 0.5rem 1.1rem;
   border-radius: 999px;
   border: 1px solid rgb(255 255 255 / 0.75);
   color: #00262c;
@@ -132,7 +132,7 @@ input[type="number"] {
   font: inherit;
   font-size: 1rem; /* 16px+ stops iOS zooming in on focus */
   min-height: 2.75rem;
-  padding: 0.6rem 0.9rem;
+  padding: 0.5rem 0.8rem;
   color: var(--ink);
   background: rgb(255 255 255 / 0.75);
   border: 1px solid rgb(6 42 51 / 0.3);
