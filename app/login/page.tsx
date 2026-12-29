@@ -29,9 +29,9 @@ export default async function LoginPage({
         <svg className={styles.drop} viewBox="0 0 64 64" aria-hidden="true" focusable="false">
           <defs>
             <linearGradient id="drop-fill" x1="0" y1="0" x2="0" y2="1">
-              <stop offset="0" stopColor="#6aeaf8" />
-              <stop offset="0.5" stopColor="#00c8e0" />
-              <stop offset="1" stopColor="#0096ab" />
+              <stop offset="0" stopColor="#eef6ff" />
+              <stop offset="0.45" stopColor="#a9cbf5" />
+              <stop offset="1" stopColor="#8fb8f0" />
             </linearGradient>
           </defs>
           <path

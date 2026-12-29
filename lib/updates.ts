@@ -18,53 +18,55 @@ export const UPDATES: UpdateRelease[] = [
   {
     id: "phase-4",
     phase: "Phase 4",
-    title: "About & Updates Pages",
+    title: "About, Updates & Icy Restyle",
     date: "2026-12-29",
     major: [
-      "Added a public /about page covering Patak's goal, who it is for, why it was built, what it does, where it runs, and the tools used.",
-      "Added a public /updates page grouped into Major, Minor, and Fixes, backed by a typed data file (lib/updates.ts).",
+      "Added public /about and /updates pages accessible while signed out.",
+      "Restyled the app in a soft icy-water palette with a calm 100% goal-met state (pale blue fill, one-shot ripple rings, faint cream glow, small label).",
     ],
     minor: [
-      "Added compact navigation links to About and Updates on the tracker header, login screen, and public pages.",
+      "Redesigned /about with icon cards, a 3-step carry-over visual, feature tiles, and tool chips.",
+      "Built /updates as a vertical timeline backed by lib/updates.ts, with compact nav links across all pages.",
     ],
-    fixes: [],
+    fixes: [
+      "Fixed the Tracker link from /about and /updates by using direct navigation across the auth-gated proxy and preserving _rsc on no-store redirects.",
+    ],
   },
   {
     id: "phase-3",
     phase: "Phase 3",
-    title: "Liquid Glass Design & Layout Sizing",
+    title: "Liquid Glass Design & Compact Sizing",
     date: "2026-12-29",
     major: [
-      "Styled the app in an iOS-inspired liquid glass theme on a #00C8E0 cyan palette using plain CSS Modules.",
-      "Added a glass water-fill vessel that rises smoothly with animated waves as you log water and glows when today's goal is met.",
+      "Built the iOS-style frosted liquid glass UI using plain CSS Modules.",
+      "Added the animated water-fill glass vessel that rises as you drink.",
     ],
     minor: [
-      "Added a two-column desktop layout and single-column phone layout, segmented 2 L / 3 L goal toggle, frosted confirmation dialogs, and a glass login card.",
-      "Added support for prefers-reduced-motion, prefers-reduced-transparency, prefers-contrast, safe-area insets, and browsers without backdrop-filter.",
+      "Added two-column desktop and single-column phone layouts, glass dialogs, and segmented 2 L / 3 L controls.",
+      "Added reduced-motion, reduced-transparency, high-contrast, safe-area, and no-backdrop-filter fallbacks.",
     ],
     fixes: [
-      "Tightened header, card padding, gaps, and vessel sizing (scaled by viewport height with dvh) so PC (~1280x600) fits the vessel, remaining amount, goal toggle, +550 ml button, and manual input without scrolling, and phone (~390x700) fits the vessel, remaining amount, and +550 ml button above the fold.",
-      "Kept all tap targets at least 44 px, centered the over-goal summary text, and improved text contrast on voided entries and reduced-transparency dialogs.",
+      "Tightened header, cards, gaps, and height-scaled vessel (dvh) so PC (1280x600) and phone (390x700) fit primary actions without scrolling, keeping 44 px tap targets.",
+      "Centered the over-goal summary line and improved voided-entry contrast.",
     ],
   },
   {
     id: "phase-2",
     phase: "Phase 2",
-    title: "Logging, Realtime Sync & History",
+    title: "Logging, Sync & History",
     date: "2026-12-29",
     major: [
-      "Added the +550 ml quick-add button, manual ml entry (1–5,000 ml), and 2 L / 3 L daily goal toggle.",
-      "Added permanent voiding with an optional reason so mistakes stay struck-through in the log instead of being deleted.",
-      "Implemented remaining-amount tracking, goal-met celebration, next-day shortfall carry-over (measured against base goal only, capped at 500 ml, no stacking), and a dismissible warning when logging over 1 L within 60 minutes.",
-      "Added automatic Asia/Manila midnight resets, live Supabase Realtime sync across devices, and a 30-day past-days history list (Met / Missed against each day's total target).",
+      "Added +550 ml quick-add, manual ml entry (1–5,000 ml), 2 L / 3 L goal toggle, and permanent voiding.",
+      "Added shortfall carry-over (base goal only, next day only, max 500 ml) and a dismissible 1 L/hour warning.",
+      "Added Asia/Manila midnight reset, Supabase Realtime sync, and a 30-day history list (Met / Missed).",
     ],
     minor: [
-      "Added 34 Vitest unit tests covering Asia/Manila midnight boundaries, carry-over rules, void exclusion, the 1-hour window, and history.",
-      "Added automatic data refresh when returning to the tab or reconnecting to the network.",
+      "Added 34 Vitest unit tests for rules and timezone boundaries.",
+      "Added automatic data refresh on tab focus and network reconnect.",
     ],
     fixes: [
-      "Refactored the data-fetching hook to avoid synchronous state updates inside effects.",
-      "Scoped goal-met crossing detection to the current Manila day so midnight resets never trigger a false celebration.",
+      "Refactored the data hook to avoid synchronous state updates inside effects.",
+      "Scoped goal-met detection per Manila day so midnight never triggers a false celebration.",
     ],
   },
   {
@@ -73,14 +75,14 @@ export const UPDATES: UpdateRelease[] = [
     title: "Login & Append-Only Database",
     date: "2026-12-29",
     major: [
-      "Scaffolded the Next.js App Router + TypeScript app with Google OAuth sign-in, session refresh proxy, and sign-out.",
-      "Created the Postgres schema (water_logs, goal_changes, allowed_emails) with Row-Level Security, delete/edit-blocking triggers, server-stamped Asia/Manila log dates, Realtime publication, and a Before User Created allow-list hook.",
+      "Set up Next.js App Router + TypeScript with Google OAuth, session proxy, and single-user allow-list hook.",
+      "Created append-only Postgres tables (water_logs, goal_changes, allowed_emails) with RLS, no-delete triggers, Manila log dates, and Realtime.",
     ],
     minor: [
-      "Added the Windows setup guide (docs/SETUP.md), .env.example template, and manual RLS test queries.",
+      "Added the Windows setup guide (docs/SETUP.md), .env.example, and manual RLS checks.",
     ],
     fixes: [
-      "Disabled the scaffold's experimental cache-components flag so auth-gated dynamic routes build cleanly.",
+      "Disabled experimental cache-components so dynamic auth routes build cleanly.",
     ],
   },
 ];

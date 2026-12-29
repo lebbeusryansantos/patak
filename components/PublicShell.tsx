@@ -6,20 +6,27 @@ type Props = {
   children: React.ReactNode;
 };
 
-/** Compact liquid-glass shell shared by public /about and /updates pages. */
+/**
+ * Compact icy-glass shell shared by public /about and /updates pages.
+ * Links to "/" use plain <a> tags so crossing into the auth-gated proxy
+ * route always performs a clean navigation (opens /login when signed out)
+ * without background RSC prefetch or stale router-cache redirects.
+ */
 export default function PublicShell({ current, children }: Props) {
   return (
     <main className={styles.main}>
       <header className={`glass ${styles.header}`}>
         <div>
-          <Link href="/" className={styles.brand}>
+          {/* eslint-disable-next-line @next/next/no-html-link-for-pages */}
+          <a href="/" className={styles.brand}>
             Patak: Hydrated this 2027
-          </Link>
+          </a>
         </div>
         <nav aria-label="Pages" className={styles.nav}>
-          <Link href="/" className={styles.navLink}>
+          {/* eslint-disable-next-line @next/next/no-html-link-for-pages */}
+          <a href="/" className={styles.navLink}>
             Tracker
-          </Link>
+          </a>
           <Link
             href="/about"
             className={current === "about" ? styles.navActive : styles.navLink}

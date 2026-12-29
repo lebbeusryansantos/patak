@@ -39,8 +39,11 @@ export async function updateSession(request: NextRequest) {
   if (!user && !isPublic(request.nextUrl.pathname)) {
     const redirect = request.nextUrl.clone();
     redirect.pathname = "/login";
-    redirect.search = "";
+    // Preserve Next.js's _rsc param on soft navigations; drop any other query params.
+    const rsc = request.nextUrl.searchParams.get("_rsc");
+    redirect.search = rsc ? `?_rsc=${encodeURIComponent(rsc)}` : "";
     const res = NextResponse.redirect(redirect);
+    res.headers.set("Cache-Control", "no-store");
     // Keep any refreshed cookies on the redirect response.
     response.cookies.getAll().forEach((c) => res.cookies.set(c));
     return res;

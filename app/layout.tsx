@@ -21,7 +21,7 @@ export const viewport: Viewport = {
   width: "device-width",
   initialScale: 1,
   viewportFit: "cover", // lets the glass background reach the notch / home bar
-  themeColor: "#00C8E0",
+  themeColor: "#EEF6FF",
 };
 
 export default function RootLayout({

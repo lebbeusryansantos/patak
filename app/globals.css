@@ -1,20 +1,24 @@
 :root {
   color-scheme: light;
 
-  --cyan: #00c8e0;
-  --cyan-light: #6aeaf8;
-  --cyan-deep: #0096ab;
+  /* Soft, icy, rippling-water palette */
+  --ice: #eef6ff;
+  --sky: #cfe3fa;
+  --powder: #a9cbf5;
+  --accent: #8fb8f0;
+  --accent-deep: #72a1e5;
+  --cream: #f8ebcb;
 
-  /* Dark teal ink on frosted glass: well above WCAG AA contrast. */
-  --ink: #062a33;
-  --ink-soft: #33545e;
+  /* Navy ink on ice-frosted glass: well above WCAG AA contrast. */
+  --ink: #12355b;
+  --ink-soft: #3b5b7d;
 
-  --glass-bg: rgb(255 255 255 / 0.5);
-  --glass-bg-strong: rgb(255 255 255 / 0.78);
-  --glass-border: rgb(255 255 255 / 0.75);
+  --glass-bg: rgb(255 255 255 / 0.58);
+  --glass-bg-strong: rgb(255 255 255 / 0.84);
+  --glass-border: rgb(255 255 255 / 0.84);
   --glass-shadow:
-    0 8px 32px rgb(0 110 130 / 0.18), inset 0 1px 0 rgb(255 255 255 / 0.95),
-    inset 0 -1px 0 rgb(255 255 255 / 0.3);
+    0 8px 28px rgb(18 53 91 / 0.1), inset 0 1px 0 rgb(255 255 255 / 0.96),
+    inset 0 -1px 0 rgb(169 203 245 / 0.35);
   --radius: 1.25rem;
 }
 
@@ -23,7 +27,7 @@
 }
 
 html {
-  background: #d4f5fa;
+  background: var(--ice);
   min-height: 100%;
   -webkit-text-size-adjust: 100%;
 }
@@ -39,17 +43,18 @@ body {
   padding-bottom: env(safe-area-inset-bottom);
 }
 
-/* Soft colour fields behind everything, so the glass has something to blur. */
+/* Soft icy water fields with a whisper of warm cream light behind the glass. */
 body::before {
   content: "";
   position: fixed;
   inset: 0;
   z-index: -1;
   background:
-    radial-gradient(60rem 40rem at 8% -10%, rgb(0 200 224 / 0.55), transparent 60%),
-    radial-gradient(50rem 40rem at 100% 25%, rgb(90 150 255 / 0.32), transparent 60%),
-    radial-gradient(55rem 40rem at 25% 112%, rgb(0 200 224 / 0.45), transparent 60%),
-    linear-gradient(180deg, #eafcff, #c9f3f9);
+    radial-gradient(56rem 38rem at 10% -8%, rgb(169 203 245 / 0.55), transparent 62%),
+    radial-gradient(46rem 36rem at 92% 8%, rgb(248 235 203 / 0.52), transparent 58%),
+    radial-gradient(52rem 40rem at 82% 88%, rgb(143 184 240 / 0.42), transparent 60%),
+    radial-gradient(44rem 34rem at 18% 105%, rgb(207 227 250 / 0.65), transparent 60%),
+    linear-gradient(180deg, #f3f8ff 0%, var(--ice) 45%, var(--sky) 100%);
 }
 
 h1,
@@ -57,11 +62,11 @@ h2 {
   line-height: 1.2;
 }
 
-/* ---------- Liquid glass surface ---------- */
+/* ---------- Icy liquid glass surface ---------- */
 .glass {
   background: var(--glass-bg);
-  -webkit-backdrop-filter: blur(24px) saturate(180%);
-  backdrop-filter: blur(24px) saturate(180%);
+  -webkit-backdrop-filter: blur(22px) saturate(155%);
+  backdrop-filter: blur(22px) saturate(155%);
   border: 1px solid var(--glass-border);
   box-shadow: var(--glass-shadow);
   border-radius: var(--radius);
@@ -69,7 +74,7 @@ h2 {
 
 @supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
   .glass {
-    background: rgb(255 255 255 / 0.88);
+    background: rgb(255 255 255 / 0.9);
   }
 }
 
@@ -94,12 +99,12 @@ button {
   min-height: 2.75rem; /* comfortable tap target */
   padding: 0.5rem 1.1rem;
   border-radius: 999px;
-  border: 1px solid rgb(255 255 255 / 0.75);
-  color: #00262c;
-  background: linear-gradient(180deg, var(--cyan-light) 0%, var(--cyan) 55%, #00b3cb 100%);
+  border: 1px solid rgb(255 255 255 / 0.85);
+  color: var(--ink);
+  background: linear-gradient(180deg, #d7e8fc 0%, var(--powder) 50%, var(--accent) 100%);
   box-shadow:
-    0 6px 16px rgb(0 160 185 / 0.35),
-    inset 0 1px 0 rgb(255 255 255 / 0.85);
+    0 5px 14px rgb(18 53 91 / 0.14),
+    inset 0 1px 0 rgb(255 255 255 / 0.92);
   cursor: pointer;
   touch-action: manipulation;
   transition:
@@ -109,7 +114,7 @@ button {
 }
 
 button:hover:not(:disabled) {
-  filter: brightness(1.06);
+  filter: brightness(1.04);
 }
 
 button:active:not(:disabled) {
@@ -135,13 +140,13 @@ input[type="number"] {
   min-height: 2.75rem;
   padding: 0.5rem 0.8rem;
   color: var(--ink);
-  background: rgb(255 255 255 / 0.75);
-  border: 1px solid rgb(6 42 51 / 0.3);
+  background: rgb(255 255 255 / 0.8);
+  border: 1px solid rgb(18 53 91 / 0.25);
   border-radius: 0.9rem;
 }
 
 input::placeholder {
-  color: #4c6c76;
+  color: #537191;
 }
 
 label {

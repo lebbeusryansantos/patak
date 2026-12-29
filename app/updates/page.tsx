@@ -11,7 +11,7 @@ export const metadata: Metadata = {
 const GROUPS: { key: UpdateGroup; label: string; style: string }[] = [
   { key: "major", label: "Major", style: styles.major },
   { key: "minor", label: "Minor", style: styles.minor },
-  { key: "fixes", label: "Fixes", style: styles.fixes },
+  { key: "fixes", label: "Fix", style: styles.fixes },
 ];
 
 export default function UpdatesPage() {
@@ -20,42 +20,45 @@ export default function UpdatesPage() {
       <section className={`glass ${styles.card}`}>
         <h1>Updates</h1>
         <p className={styles.lead}>
-          Major features, minor additions, and fixes shipped across Patak&apos;s
-          four build phases.
+          What shipped across each build phase, newest first.
         </p>
       </section>
 
-      {UPDATES.map((release) => (
-        <article
-          key={release.id}
-          aria-labelledby={`rel-${release.id}`}
-          className={`glass ${styles.card}`}
-        >
-          <div className={styles.releaseHead}>
-            <h2 id={`rel-${release.id}`} className={styles.releaseTitle}>
-              {release.phase}: {release.title}
-            </h2>
-            <time dateTime={release.date} className={styles.releaseDate}>
-              {release.date}
-            </time>
-          </div>
-
-          {GROUPS.map(({ key, label, style }) => {
-            const items = release[key];
-            if (items.length === 0) return null;
-            return (
-              <div key={key} className={styles.group}>
-                <span className={`${styles.badge} ${style}`}>{label}</span>
-                <ul className={styles.list}>
-                  {items.map((item) => (
-                    <li key={item}>{item}</li>
-                  ))}
-                </ul>
+      <ol className={styles.timeline}>
+        {UPDATES.map((release) => (
+          <li key={release.id} className={styles.timelineItem}>
+            <span className={styles.timelineDot} aria-hidden="true" />
+            <article
+              aria-labelledby={`rel-${release.id}`}
+              className={`glass ${styles.card}`}
+            >
+              <div className={styles.releaseHead}>
+                <h2 id={`rel-${release.id}`} className={styles.releaseTitle}>
+                  {release.phase} · {release.title}
+                </h2>
+                <time dateTime={release.date} className={styles.releaseDate}>
+                  {release.date}
+                </time>
               </div>
-            );
-          })}
-        </article>
-      ))}
+
+              {GROUPS.map(({ key, label, style }) => {
+                const items = release[key];
+                if (items.length === 0) return null;
+                return (
+                  <div key={key} className={styles.group}>
+                    <span className={`${styles.badge} ${style}`}>{label}</span>
+                    <ul className={styles.list}>
+                      {items.map((item) => (
+                        <li key={item}>{item}</li>
+                      ))}
+                    </ul>
+                  </div>
+                );
+              })}
+            </article>
+          </li>
+        ))}
+      </ol>
     </PublicShell>
   );
 }

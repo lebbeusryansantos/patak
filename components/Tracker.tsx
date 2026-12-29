@@ -129,20 +129,23 @@ export default function Tracker() {
 
   return (
     <div className={styles.tracker}>
-      {celebrate && (
-        <p role="status" className={styles.celebrate}>
-          Goal reached. Well done!
-        </p>
-      )}
-
       <div className={styles.colA}>
         <section aria-labelledby="today-h" className={`glass ${styles.card}`}>
           <h2 id="today-h">Today · {formatDateLabel(today)}</h2>
           <div className={styles.todayHero}>
-            <Vessel fraction={status.intake / status.target} met={status.met} />
+            <Vessel
+              fraction={status.intake / status.target}
+              met={status.met}
+              ripple={celebrate}
+            />
             <div className={styles.todayInfo}>
               {status.met ? (
-                <p className={styles.big}>Goal met 🎉</p>
+                <div className={styles.metRow}>
+                  <p className={styles.big}>{formatMl(status.intake)}</p>
+                  <span role="status" className={styles.goalMetLabel}>
+                    Goal met
+                  </span>
+                </div>
               ) : (
                 <p className={styles.big}>
                   {formatMl(status.remaining)} <span>remaining</span>

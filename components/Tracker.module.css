@@ -20,10 +20,6 @@
     align-items: start;
     gap: 0.9rem;
   }
-
-  .celebrate {
-    grid-column: 1 / -1;
-  }
 }
 
 .card {
@@ -75,6 +71,34 @@
   }
 }
 
+.metRow {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 0.45rem;
+}
+
+@media (min-width: 56rem) {
+  .metRow {
+    justify-content: flex-start;
+  }
+}
+
+.goalMetLabel {
+  display: inline-flex;
+  align-items: center;
+  padding: 0.2rem 0.65rem;
+  border-radius: 999px;
+  font-size: 0.78rem;
+  font-weight: 700;
+  letter-spacing: 0.03em;
+  color: var(--ink);
+  background: linear-gradient(180deg, #fdf6e4 0%, var(--cream) 100%);
+  border: 1px solid rgb(255 255 255 / 0.9);
+  box-shadow: 0 2px 10px rgb(248 235 203 / 0.8);
+}
+
 .big {
   font-size: clamp(1.45rem, 5.5vw, 1.85rem);
   font-weight: 700;
@@ -89,21 +113,21 @@
 }
 
 /* the detail lines under the big number */
-.big ~ p {
+.todayInfo > p:not(.big) {
   font-size: 0.9rem;
   color: var(--ink-soft);
 }
 
-/* ---- goal toggle: a glass segmented control ---- */
+/* ---- goal toggle: an icy glass segmented control ---- */
 .goals {
   display: flex;
   gap: 0.2rem;
   padding: 0.2rem;
   margin-top: 0.15rem;
   border-radius: 999px;
-  background: rgb(255 255 255 / 0.45);
-  border: 1px solid rgb(255 255 255 / 0.8);
-  box-shadow: inset 0 1px 3px rgb(0 90 110 / 0.15);
+  background: rgb(255 255 255 / 0.52);
+  border: 1px solid rgb(255 255 255 / 0.86);
+  box-shadow: inset 0 1px 3px rgb(18 53 91 / 0.1);
 }
 
 .goals button {
@@ -113,7 +137,7 @@
 }
 
 .on {
-  /* keeps the cyan pill from the global button style */
+  /* keeps the icy powder-blue pill from the global button style */
 }
 
 .off {
@@ -123,7 +147,7 @@
 }
 
 .off:hover:not(:disabled) {
-  background: rgb(255 255 255 / 0.55);
+  background: rgb(255 255 255 / 0.6);
 }
 
 /* ---- add water ---- */
@@ -150,44 +174,8 @@
 }
 
 .error {
-  color: #a3001b;
+  color: #9e1b2c;
   font-weight: 500;
-}
-
-/* ---- celebration banner ---- */
-.celebrate {
-  position: sticky;
-  top: max(0.5rem, env(safe-area-inset-top));
-  z-index: 5;
-  margin: 0;
-  padding: 0.65rem 1rem;
-  border-radius: 999px;
-  text-align: center;
-  font-weight: 700;
-  color: #00262c;
-  background: linear-gradient(180deg, var(--cyan-light), var(--cyan));
-  border: 1px solid rgb(255 255 255 / 0.85);
-  box-shadow:
-    0 0 2rem rgb(0 200 224 / 0.6),
-    inset 0 1px 0 rgb(255 255 255 / 0.9);
-  animation: pop 0.5s ease-out;
-}
-
-@keyframes pop {
-  from {
-    transform: scale(0.9);
-    opacity: 0;
-  }
-  to {
-    transform: scale(1);
-    opacity: 1;
-  }
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .celebrate {
-    animation: none;
-  }
 }
 
 /* ---- log + history lists ---- */
@@ -205,8 +193,8 @@
   display: flex;
   gap: 0.75rem;
   align-items: center;
-  padding: 0.6rem 0;
-  border-top: 1px solid rgb(6 42 51 / 0.12);
+  padding: 0.55rem 0;
+  border-top: 1px solid rgb(18 53 91 / 0.1);
 }
 
 .list li:first-child,
@@ -229,19 +217,19 @@
 .voided .time,
 .voided .amount {
   text-decoration: line-through;
-  color: #3d5661;
+  color: #506c8a;
   font-weight: 400;
 }
 
 .tag {
   font-size: 0.85rem;
-  color: #3d5661;
+  color: #506c8a;
 }
 
 /* "Void" is a quiet text-style button */
 .link {
   background: transparent;
-  color: #00505c;
+  color: #1f4f82;
   border: 0;
   box-shadow: none;
   min-height: 2.75rem;
@@ -250,7 +238,7 @@
 }
 
 .link:hover:not(:disabled) {
-  background: rgb(0 200 224 / 0.15);
+  background: rgb(169 203 245 / 0.3);
 }
 
 .history li {
@@ -269,18 +257,20 @@
 
 .met,
 .missed {
-  font-size: 0.85rem;
+  font-size: 0.82rem;
   font-weight: 700;
   padding: 0.2rem 0.7rem;
   border-radius: 999px;
 }
 
 .met {
-  background: rgb(0 190 140 / 0.2);
-  color: #00573f;
+  background: rgb(207 227 250 / 0.75);
+  color: var(--ink);
+  border: 1px solid rgb(143 184 240 / 0.5);
 }
 
 .missed {
-  background: rgb(255 170 0 / 0.25);
-  color: #5e3600;
+  background: rgb(248 235 203 / 0.85);
+  color: #5b3b09;
+  border: 1px solid rgb(219 191 130 / 0.55);
 }

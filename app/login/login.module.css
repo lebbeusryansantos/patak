@@ -21,7 +21,7 @@
 .drop {
   width: 3.5rem;
   height: 3.5rem;
-  filter: drop-shadow(0 8px 14px rgb(0 150 171 / 0.4));
+  filter: drop-shadow(0 8px 14px rgb(18 53 91 / 0.2));
 }
 
 .card h1 {

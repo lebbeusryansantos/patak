@@ -67,9 +67,9 @@
 }
 
 .signout {
-  background: rgb(255 255 255 / 0.65);
+  background: rgb(255 255 255 / 0.72);
   color: var(--ink);
-  border-color: rgb(6 42 51 / 0.3);
+  border-color: rgb(18 53 91 / 0.22);
   box-shadow: none;
   padding: 0.45rem 0.9rem;
   white-space: nowrap;

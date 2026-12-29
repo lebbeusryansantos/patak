@@ -7,14 +7,14 @@ dialog.dialog {
 }
 
 .dialog::backdrop {
-  background: rgb(6 42 51 / 0.35);
+  background: rgb(18 53 91 / 0.28);
   -webkit-backdrop-filter: blur(6px);
   backdrop-filter: blur(6px);
 }
 
 @media (prefers-reduced-transparency: reduce) {
   .dialog::backdrop {
-    background: rgb(6 42 51 / 0.55);
+    background: rgb(18 53 91 / 0.5);
     -webkit-backdrop-filter: none;
     backdrop-filter: none;
   }
@@ -44,8 +44,8 @@ dialog.dialog {
 }
 
 .secondary {
-  background: rgb(255 255 255 / 0.65);
+  background: rgb(255 255 255 / 0.72);
   color: var(--ink);
-  border-color: rgb(6 42 51 / 0.3);
+  border-color: rgb(18 53 91 / 0.24);
   box-shadow: none;
 }
