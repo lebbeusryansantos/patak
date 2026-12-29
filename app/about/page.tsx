@@ -91,12 +91,12 @@ const FEATURES = [
   {
     icon: DownloadIcon,
     title: "CSV exports",
-    sub: "Export all records, filtered results, active records, or voided records.",
+    sub: "Export all records or choose filtered, active, and voided records.",
   },
   {
     icon: ArrowRightIcon,
     title: "Load More",
-    sub: "Display records progressively without unnecessarily loading the entire log.",
+    sub: "Display long logs progressively in manageable batches.",
   },
   {
     icon: PhoneAddIcon,
