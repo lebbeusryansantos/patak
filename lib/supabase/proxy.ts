@@ -2,8 +2,8 @@ import { createServerClient } from "@supabase/ssr";
 import { NextResponse, type NextRequest } from "next/server";
 import { getSupabaseEnv } from "./env";
 
-// Pages anyone can open without signing in.
-const PUBLIC_PREFIXES = ["/login", "/auth", "/about", "/updates"];
+// Pages and metadata anyone can open without signing in.
+const PUBLIC_PREFIXES = ["/login", "/auth", "/about", "/updates", "/manifest.webmanifest"];
 
 function isPublic(pathname: string) {
   return PUBLIC_PREFIXES.some(

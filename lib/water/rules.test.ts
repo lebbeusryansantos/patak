@@ -1,8 +1,11 @@
 import { describe, expect, it } from "vitest";
 import {
+  availableMonths,
   buildHistory,
+  buildHistoryForMonth,
   carryoverFor,
   dayStatus,
+  filterHistory,
   firstUseFrom,
   goalForDate,
   hourCheck,
@@ -175,6 +178,32 @@ describe("buildHistory", () => {
     const h = buildHistory("2027-03-01", ctx([], [], "2027-01-01"), 5);
     expect(h).toHaveLength(5);
     expect(h[0].date).toBe("2027-02-28");
+  });
+});
+
+describe("history filters and months", () => {
+  it("lists months from yesterday back to first use, newest first", () => {
+    expect(availableMonths("2027-03-01", "2026-12-29")).toEqual([
+      "2027-02",
+      "2027-01",
+      "2026-12",
+    ]);
+    expect(availableMonths("2027-01-01", "2027-01-01")).toEqual([]);
+  });
+
+  it("builds past days for a specific month without including today", () => {
+    const logs = [log("2026-12-30", 2000), log("2026-12-31", 1000)];
+    const c = ctx(logs, [], "2026-12-30");
+    const dec = buildHistoryForMonth("2027-01-02", "2026-12", c);
+    expect(dec.map((d) => d.date)).toEqual(["2026-12-31", "2026-12-30"]);
+    expect(filterHistory(dec, "met").map((d) => d.date)).toEqual(["2026-12-30"]);
+    expect(filterHistory(dec, "missed").map((d) => d.date)).toEqual(["2026-12-31"]);
+    expect(filterHistory(dec, "all")).toHaveLength(2);
+  });
+
+  it("clips current month to yesterday", () => {
+    const jan = buildHistoryForMonth("2027-01-03", "2027-01", ctx([], [], "2026-12-29"));
+    expect(jan.map((d) => d.date)).toEqual(["2027-01-02", "2027-01-01"]);
   });
 });
 

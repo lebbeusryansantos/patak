@@ -1,4 +1,4 @@
-import { addDays, manilaDate } from "./time";
+import { addDays, manilaDate, monthBounds, prevMonth } from "./time";
 
 export const GOAL_OPTIONS = [2000, 3000] as const;
 export const DEFAULT_GOAL_ML = 2000;
@@ -132,6 +132,50 @@ export function buildHistory(
     if (date < ctx.firstUse) break;
     rows.push(dayStatus(date, ctx));
   }
+  return rows;
+}
+
+export type HistoryOutcome = "all" | "met" | "missed";
+
+/** Every "YYYY-MM" containing at least one past day, newest first. */
+export function availableMonths(today: string, firstUse: string | null): string[] {
+  if (firstUse === null) return [];
+  const yesterday = addDays(today, -1);
+  if (yesterday < firstUse) return [];
+  const firstYm = firstUse.slice(0, 7);
+  const months: string[] = [];
+  for (let ym = yesterday.slice(0, 7); ym >= firstYm; ym = prevMonth(ym)) {
+    months.push(ym);
+  }
+  return months;
+}
+
+/** Past days within a single "YYYY-MM" month (never including today), newest first. */
+export function buildHistoryForMonth(
+  today: string,
+  month: string,
+  ctx: Ctx,
+): DayStatus[] {
+  if (ctx.firstUse === null) return [];
+  const yesterday = addDays(today, -1);
+  if (yesterday < ctx.firstUse) return [];
+  const { start, end } = monthBounds(month);
+  const top = end < yesterday ? end : yesterday;
+  const bottom = start > ctx.firstUse ? start : ctx.firstUse;
+  if (top < bottom) return [];
+  const rows: DayStatus[] = [];
+  for (let d = top; d >= bottom; d = addDays(d, -1)) {
+    rows.push(dayStatus(d, ctx));
+  }
+  return rows;
+}
+
+export function filterHistory(
+  rows: DayStatus[],
+  outcome: HistoryOutcome,
+): DayStatus[] {
+  if (outcome === "met") return rows.filter((r) => r.met);
+  if (outcome === "missed") return rows.filter((r) => !r.met);
   return rows;
 }
 

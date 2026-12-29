@@ -237,3 +237,37 @@ export function CloudIcon(p: IconProps) {
     </Icon>
   );
 }
+
+export function SparkIcon(p: IconProps) {
+  return (
+    <Icon {...p}>
+      <path d="M12 3l1.8 5.2L19 10l-5.2 1.8L12 17l-1.8-5.2L5 10l5.2-1.8L12 3Z" />
+      <path d="M18.5 16l.8 2.2 2.2.8-2.2.8-.8 2.2-.8-2.2-2.2-.8 2.2-.8.8-2.2Z" />
+    </Icon>
+  );
+}
+
+export function BulbIcon(p: IconProps) {
+  return (
+    <Icon {...p}>
+      <path d="M9 18h6M10 21h4M8.5 14.5A6 6 0 1 1 15.5 14.5c-.9.8-1.5 1.7-1.5 2.5h-4c0-.8-.6-1.7-1.5-2.5Z" />
+    </Icon>
+  );
+}
+
+export function DownloadIcon(p: IconProps) {
+  return (
+    <Icon {...p}>
+      <path d="M12 4v11m-4-4 4 4 4-4M5 19h14" />
+    </Icon>
+  );
+}
+
+export function PhoneAddIcon(p: IconProps) {
+  return (
+    <Icon {...p}>
+      <rect x="6.5" y="3" width="11" height="18" rx="2.5" />
+      <path d="M10.5 17.5h3M12 8.5v4M10 10.5h4" />
+    </Icon>
+  );
+}

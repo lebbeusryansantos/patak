@@ -5,12 +5,14 @@ import {
   ArrowRightIcon,
   BoltIcon,
   BranchIcon,
+  BulbIcon,
   CalendarNextIcon,
   CapIcon,
   ClockAlertIcon,
   CloudIcon,
   CodeIcon,
   DatabaseIcon,
+  DownloadIcon,
   DropMinusIcon,
   DropPlusIcon,
   FlaskIcon,
@@ -19,8 +21,10 @@ import {
   ListCheckIcon,
   LockIcon,
   MoonIcon,
+  PhoneAddIcon,
   RippleIcon,
   ShieldBanIcon,
+  SparkIcon,
   SyncIcon,
   TargetIcon,
   ToggleIcon,
@@ -30,22 +34,24 @@ import {
 
 export const metadata: Metadata = {
   title: "About · Patak: Hydrated this 2027",
-  description: "About Patak, a personal single-user water tracker.",
+  description: "About Patak, a personal single-user water tracker by Lebbeus Ryan V. Santos.",
 };
 
 const FEATURES = [
-  { icon: DropPlusIcon, title: "+550 ml & manual", sub: "Water only" },
+  { icon: DropPlusIcon, title: "+550 ml & manual", sub: "Water only (1–5,000 ml)" },
   { icon: ToggleIcon, title: "2 L or 3 L goal", sub: "Past days kept" },
-  { icon: ShieldBanIcon, title: "Void, never delete", sub: "Permanent log" },
-  { icon: VesselIcon, title: "Live fill vessel", sub: "Calm goal-met" },
-  { icon: ClockAlertIcon, title: "1 L / hr warning", sub: "Dismissible" },
-  { icon: MoonIcon, title: "Manila midnight", sub: "Auto reset" },
-  { icon: SyncIcon, title: "Phone & PC sync", sub: "Real-time" },
-  { icon: ListCheckIcon, title: "30-day history", sub: "Met or missed" },
+  { icon: ShieldBanIcon, title: "Void, never delete", sub: "Single or void all today" },
+  { icon: VesselIcon, title: "Live fill vessel", sub: "Calm pale-blue 100%" },
+  { icon: ClockAlertIcon, title: "1 L / hr warning", sub: "Dismissible safety check" },
+  { icon: MoonIcon, title: "Manila midnight", sub: "Auto daily reset" },
+  { icon: SyncIcon, title: "Phone & PC sync", sub: "Supabase Realtime" },
+  { icon: ListCheckIcon, title: "History filters", sub: "All, Met, Missed & month" },
+  { icon: DownloadIcon, title: "Export CSV", sub: "All logs, no IDs" },
+  { icon: PhoneAddIcon, title: "Home Screen icon", sub: "Standalone display" },
 ];
 
 const TOOLS = [
-  { icon: CodeIcon, name: "Next.js" },
+  { icon: CodeIcon, name: "Next.js (App Router)" },
   { icon: CodeIcon, name: "TypeScript" },
   { icon: LayersIcon, name: "CSS Modules" },
   { icon: LockIcon, name: "Supabase Auth & RLS" },
@@ -54,6 +60,26 @@ const TOOLS = [
   { icon: FlaskIcon, name: "Vitest" },
   { icon: BranchIcon, name: "GitHub" },
   { icon: CloudIcon, name: "Vercel" },
+  { icon: SparkIcon, name: "AI coding tools" },
+];
+
+const LEARNED = [
+  {
+    icon: LockIcon,
+    text: "Enforcing security in Postgres (Row-Level Security, Before User Created hook, and append-only triggers) protects data even if the UI changes.",
+  },
+  {
+    icon: DatabaseIcon,
+    text: "Computing totals, carry-over, and history from an append-only log in Asia/Manila time avoids cron jobs and makes rules easy to unit-test.",
+  },
+  {
+    icon: VesselIcon,
+    text: "Real phone sizing matters: viewport-height scaling, 44 px tap targets, reduced motion, and clean navigation across auth redirects make daily use effortless.",
+  },
+  {
+    icon: SparkIcon,
+    text: "Building in small, tested phases with AI tools helped me move quickly while staying in control of every rule, migration, and security check.",
+  },
 ];
 
 export default function AboutPage() {
@@ -62,19 +88,33 @@ export default function AboutPage() {
       <section className={`glass ${styles.card}`}>
         <h1>About Patak</h1>
         <p className={styles.lead}>
-          A personal water tracker built for my own daily use, synced across phone and PC.
+          I built Patak: Hydrated this 2027 for my own daily use — a calm, honest water tracker synced between my phone and PC.
         </p>
       </section>
 
       <div className={styles.infoGrid}>
-        <section aria-labelledby="goal-h" className={`glass ${styles.card}`}>
+        <section aria-labelledby="problem-h" className={`glass ${styles.card}`}>
+          <div className={styles.cardHead}>
+            <span className={styles.iconBadge}>
+              <RippleIcon />
+            </span>
+            <h2 id="problem-h">Problem</h2>
+          </div>
+          <p>
+            I kept losing track of my water intake on busy days, and existing apps felt noisy or let me silently erase mistakes.
+          </p>
+        </section>
+
+        <section aria-labelledby="solution-h" className={`glass ${styles.card}`}>
           <div className={styles.cardHead}>
             <span className={styles.iconBadge}>
               <TargetIcon />
             </span>
-            <h2 id="goal-h">Goal</h2>
+            <h2 id="solution-h">Solution</h2>
           </div>
-          <p>Hit 2 L or 3 L of water every day without clutter or nagging.</p>
+          <p>
+            A single-user, water-only web app backed by an append-only Postgres log that computes my goal, carry-over, and history live.
+          </p>
         </section>
 
         <section aria-labelledby="who-h" className={`glass ${styles.card}`}>
@@ -85,18 +125,8 @@ export default function AboutPage() {
             <h2 id="who-h">Who</h2>
           </div>
           <p>
-            Built by <strong>Lebbeus Ryan V. Santos</strong> strictly for my own daily use.
+            Built by <strong>Lebbeus Ryan V. Santos</strong> with help from AI tools, locked to my own Google account for daily use.
           </p>
-        </section>
-
-        <section aria-labelledby="why-h" className={`glass ${styles.card}`}>
-          <div className={styles.cardHead}>
-            <span className={styles.iconBadge}>
-              <RippleIcon />
-            </span>
-            <h2 id="why-h">Why</h2>
-          </div>
-          <p>Fast, permanent logging keeps busy days honest without piling up missed-day debt.</p>
         </section>
 
         <section aria-labelledby="where-h" className={`glass ${styles.card}`}>
@@ -107,8 +137,7 @@ export default function AboutPage() {
             <h2 id="where-h">Where</h2>
           </div>
           <p>
-            Web app on Vercel (Singapore DB), resetting daily at <strong>Asia/Manila</strong>{" "}
-            midnight.
+            Hosted on Vercel with a Singapore Postgres database, resetting every day at <strong>Asia/Manila</strong> midnight.
           </p>
         </section>
       </div>
@@ -147,7 +176,7 @@ export default function AboutPage() {
       </section>
 
       <section aria-labelledby="what-h" className={`glass ${styles.card}`}>
-        <h2 id="what-h">What it does</h2>
+        <h2 id="what-h">Features</h2>
         <div className={styles.tileGrid}>
           {FEATURES.map(({ icon: FeatureIcon, title, sub }) => (
             <div key={title} className={styles.tile}>
@@ -171,6 +200,23 @@ export default function AboutPage() {
             </span>
           ))}
         </div>
+      </section>
+
+      <section aria-labelledby="learned-h" className={`glass ${styles.card}`}>
+        <div className={styles.cardHead}>
+          <span className={styles.iconBadge}>
+            <BulbIcon />
+          </span>
+          <h2 id="learned-h">What I learned</h2>
+        </div>
+        <ul className={styles.learnList}>
+          {LEARNED.map(({ icon: LearnIcon, text }) => (
+            <li key={text}>
+              <LearnIcon />
+              <span>{text}</span>
+            </li>
+          ))}
+        </ul>
       </section>
     </PublicShell>
   );

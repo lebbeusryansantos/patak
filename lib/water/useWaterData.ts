@@ -21,17 +21,23 @@ function messageOf(e: unknown): string {
   return "Something went wrong.";
 }
 
-async function fetchAllLogs(supabase: Supabase, fromDate: string): Promise<WaterLog[]> {
+async function fetchAllLogs(
+  supabase: Supabase,
+  fromDate: string | null,
+): Promise<WaterLog[]> {
   const PAGE = 1000; // Supabase returns at most 1000 rows per request
   const out: WaterLog[] = [];
   for (let from = 0; ; from += PAGE) {
-    const { data, error } = await supabase
+    let query = supabase
       .from("water_logs")
       .select("*")
-      .gte("log_date", fromDate)
       .order("logged_at", { ascending: true })
       .order("id", { ascending: true })
       .range(from, from + PAGE - 1);
+    if (fromDate !== null) {
+      query = query.gte("log_date", fromDate);
+    }
+    const { data, error } = await query;
     if (error) throw error;
     out.push(...(data as WaterLog[]));
     if (data.length < PAGE) break;
@@ -77,23 +83,34 @@ function upsertGoal(goals: GoalChange[], row: GoalChange): GoalChange[] {
 }
 
 /**
- * Loads the recent logs + goal history, keeps them in sync through Supabase
- * Realtime, and exposes the three write actions. Nothing is ever deleted.
+ * Loads logs + goal history, keeps them in sync through Supabase Realtime,
+ * expands the loaded window when older history months are requested, and
+ * exposes append/void/goal actions plus full-history export. Nothing is deleted.
  */
 export function useWaterData(today: string) {
   const supabase = useMemo(() => createClient(), []);
   const [data, setData] = useState<Ctx | null>(null);
   const [error, setError] = useState<string | null>(null);
+  const [extraFrom, setExtraFrom] = useState<string | null>(null);
+  const [loadedFrom, setLoadedFrom] = useState<string | null>(null);
   const loadRef = useRef<() => Promise<void>>(async () => {});
   const subscribedBefore = useRef(false);
 
   // One extra day before the history window, so the oldest row's carry-over is right.
-  const fromDate = addDays(today, -(HISTORY_DAYS + 1));
+  const defaultFrom = addDays(today, -(HISTORY_DAYS + 1));
+  const fromDate = extraFrom && extraFrom < defaultFrom ? extraFrom : defaultFrom;
+  const loadingOlder = data !== null && (loadedFrom === null || loadedFrom > fromDate);
+
+  const ensureLoadedFrom = useCallback((targetFrom: string) => {
+    setExtraFrom((prev) => (!prev || targetFrom < prev ? targetFrom : prev));
+  }, []);
 
   // Reload on demand (reconnects, tab focus).
   const reload = useCallback(async () => {
     try {
-      setData(await fetchSnapshot(supabase, fromDate));
+      const snap = await fetchSnapshot(supabase, fromDate);
+      setData(snap);
+      setLoadedFrom(fromDate);
       setError(null);
     } catch (e) {
       setError(messageOf(e));
@@ -104,13 +121,14 @@ export function useWaterData(today: string) {
     loadRef.current = reload;
   }, [reload]);
 
-  // Initial load, and again whenever the day (and so the window) changes.
+  // Initial load, and again whenever the day or requested history window changes.
   useEffect(() => {
     let cancelled = false;
     fetchSnapshot(supabase, fromDate).then(
       (snap) => {
         if (cancelled) return;
         setData(snap);
+        setLoadedFrom(fromDate);
         setError(null);
       },
       (e) => {
@@ -211,6 +229,31 @@ export function useWaterData(today: string) {
     [supabase],
   );
 
+  const voidAllToday = useCallback(
+    async (date: string, reason: string) => {
+      const { data: rows, error } = await supabase
+        .from("water_logs")
+        .update({
+          voided_at: new Date().toISOString(), // the database stamps the real time
+          void_reason: reason.trim() === "" ? null : reason.trim(),
+        })
+        .eq("log_date", date)
+        .is("voided_at", null)
+        .select();
+      if (error) throw new Error(messageOf(error));
+      const updated = (rows ?? []) as WaterLog[];
+      setData((d) =>
+        d
+          ? {
+              ...d,
+              logs: updated.reduce((acc, row) => upsertLog(acc, row), d.logs),
+            }
+          : d,
+      );
+    },
+    [supabase],
+  );
+
   const setGoal = useCallback(
     async (goalMl: number, effectiveDate: string) => {
       const { data: row, error } = await supabase
@@ -233,5 +276,20 @@ export function useWaterData(today: string) {
     [supabase],
   );
 
-  return { data, error, addLog, voidLog, setGoal };
+  const fetchAllLogsForExport = useCallback(
+    () => fetchAllLogs(supabase, null),
+    [supabase],
+  );
+
+  return {
+    data,
+    error,
+    loadingOlder,
+    ensureLoadedFrom,
+    addLog,
+    voidLog,
+    voidAllToday,
+    setGoal,
+    fetchAllLogsForExport,
+  };
 }

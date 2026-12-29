@@ -1,0 +1,48 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="512" height="512">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="0.4" y2="1">
+      <stop offset="0%" stop-color="#EEF6FF" />
+      <stop offset="100%" stop-color="#CFE3FA" />
+    </linearGradient>
+    <radialGradient id="glow" cx="76%" cy="20%" r="55%">
+      <stop offset="0%" stop-color="#F8EBCB" stop-opacity="0.88" />
+      <stop offset="100%" stop-color="#F8EBCB" stop-opacity="0" />
+    </radialGradient>
+    <linearGradient id="drop" x1="0.2" y1="0" x2="0.8" y2="1">
+      <stop offset="0%" stop-color="#DCEBFE" />
+      <stop offset="45%" stop-color="#A9CBF5" />
+      <stop offset="100%" stop-color="#8FB8F0" />
+    </linearGradient>
+    <filter id="shadow" x="-15%" y="-15%" width="130%" height="135%">
+      <feDropShadow dx="0" dy="14" stdDeviation="16" flood-color="#12355B" flood-opacity="0.18" />
+    </filter>
+  </defs>
+
+  <rect width="512" height="512" fill="url(#bg)" />
+  <rect width="512" height="512" fill="url(#glow)" />
+
+  <!-- Subtle icy ripple rings beneath the droplet -->
+  <ellipse cx="256" cy="404" rx="134" ry="28" fill="none" stroke="#8FB8F0" stroke-width="6" stroke-opacity="0.42" />
+  <ellipse cx="256" cy="404" rx="92" ry="18" fill="none" stroke="#FFFFFF" stroke-width="5" stroke-opacity="0.72" />
+
+  <!-- Original icy water droplet -->
+  <g filter="url(#shadow)">
+    <path
+      d="M256 84 C256 84 142 216 142 296 A114 114 0 0 0 370 296 C370 216 256 84 256 84 Z"
+      fill="url(#drop)"
+      stroke="#FFFFFF"
+      stroke-width="10"
+      stroke-opacity="0.92"
+    />
+    <!-- Specular liquid-glass highlight -->
+    <path
+      d="M196 294 C196 248 220 202 242 170"
+      fill="none"
+      stroke="#FFFFFF"
+      stroke-width="16"
+      stroke-linecap="round"
+      stroke-opacity="0.82"
+    />
+    <circle cx="204" cy="332" r="9" fill="#FFFFFF" fill-opacity="0.75" />
+  </g>
+</svg>

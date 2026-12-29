@@ -36,6 +36,28 @@ export function formatDateLabel(date: string): string {
   });
 }
 
+export function formatMonthLabel(ym: string): string {
+  return new Date(`${ym}-01T00:00:00Z`).toLocaleDateString("en-GB", {
+    month: "short",
+    year: "numeric",
+    timeZone: "UTC",
+  });
+}
+
+/** First and last calendar day ("YYYY-MM-DD") of a "YYYY-MM" month. */
+export function monthBounds(ym: string): { start: string; end: string } {
+  const [y, m] = ym.split("-").map(Number);
+  const last = new Date(Date.UTC(y, m, 0)).toISOString().slice(0, 10);
+  return { start: `${ym}-01`, end: last };
+}
+
+/** Previous calendar month as "YYYY-MM". */
+export function prevMonth(ym: string): string {
+  const [y, m] = ym.split("-").map(Number);
+  const d = new Date(Date.UTC(y, m - 2, 1));
+  return d.toISOString().slice(0, 7);
+}
+
 export function formatManilaTime(iso: string): string {
   return new Date(iso).toLocaleTimeString("en-GB", {
     hour: "2-digit",
